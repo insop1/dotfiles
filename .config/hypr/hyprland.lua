@@ -42,6 +42,7 @@ hl.on("hyprland.start", function ()
   hl.exec_cmd("easyeffects --gapplication-service")
   hl.exec_cmd("wl-paste --type text --watch cliphist -max-items 100 store")
   hl.exec_cmd("wl-paste --type image --watch cliphist -max-items 100 store")
+  hl.exec_cmd("udiskie")
 end)
 
 -------------------------------
@@ -219,7 +220,7 @@ hl.gesture({
 
 -- Layouts specific
 local layouts = {
-  dwindle = "dwindle_layout",
+  dwindle = "dwindle",
   scrolling = "scrolling",
 }
 local current_layout = hl.get_config("general.layout")
