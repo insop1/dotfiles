@@ -12,7 +12,10 @@ reveal = [
   { run = 'thunar "$(dirname %s)"', orphan = true, desc = "Reveal in Thunar" },
 ]
 mpv = [
-  { run = 'mpv %s', orphan = true, desc = "Watch with MPV" },
+{ run = 'mpv %s', orphan = true, desc = "Watch with MPV" },
+]
+mpv_audio = [
+{ run = 'mpv --keep-open=no %s', orphan = true, desc = "Listen with MPV" },
 ]
 run_script = [
   { run = '%s', block = true, desc = "Run script" }
@@ -38,7 +41,7 @@ prepend_rules = [
   { mime = "application/{executable,pie-executable}", use = [ "execute", "reveal" ]},
   { mime = "text/*", use = [ "neovim", "vscode" ] },
   { mime = "video/*", use = [ "mpv", "losslesscut" ] },
-  { mime = "audio/*", use = "mpv" },
+  { mime = "audio/*", use = "mpv_audio" },
 ]
 
 [[plugin.prepend_fetchers]]

@@ -23,6 +23,7 @@ local settings = require("settings")
 local taskBar = settings.taskBar
 local wallpaper = settings.wallpaper
 local notifier = settings.notifier
+local layout = settings.layout
 
 -------------------
 ---- AUTOSTART ----
@@ -94,7 +95,7 @@ hl.config({
 
     -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
     allow_tearing = true,
-    layout = "scrolling",
+    layout = layout,
   },
 
   binds = {
@@ -225,4 +226,4 @@ local layouts = {
 }
 local current_layout = hl.get_config("general.layout")
 local l = layouts[current_layout] or layouts.dwindle
-require(l)
+require("layouts." .. l)

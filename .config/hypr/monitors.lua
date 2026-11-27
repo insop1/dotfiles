@@ -3,3 +3,9 @@ hl.monitor({
   mode = "2560x1440@180.00",
   scale = 1.333333,
 })
+
+hl.config({
+  render = {
+    cm_auto_hdr = false,
+  },
+})

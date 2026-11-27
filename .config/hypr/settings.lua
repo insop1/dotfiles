@@ -9,5 +9,6 @@ settings.notifier = "mako"
 settings.locker = "hyprlock"
 settings.editor = "nvim"
 settings.mainMod = "SUPER"
+settings.layout = "scrolling"
 
 return settings
