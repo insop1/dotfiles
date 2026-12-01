@@ -22,3 +22,8 @@ desc = "Open recycle-bin menu"
 on   = [ "c", "m" ]
 run  = "plugin chmod"
 desc = "Chmod on selected files"
+
+[[mgr.prepend_keymap]]
+on = [ "g", "v" ]
+run = "cd /home/arshiro/Videos/"
+desc = "Go to videos"

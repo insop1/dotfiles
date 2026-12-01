@@ -12,6 +12,13 @@ return {
           },
         },
         cssls = {},
+        qmlls = {
+          mason = false,
+          cmd = {
+            "/usr/lib/qt6/bin/qmlls",
+            "-E"
+          },
+        },
       },
     },
   },
