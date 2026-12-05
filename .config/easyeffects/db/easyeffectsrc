@@ -15,7 +15,7 @@ visiblePage=pluginsPage
 forceBreezeTheme=false
 
 [Window]
-height=1006
+height=1004
 showTrayIcon=false
 visiblePage=inputPage
 visiblePipeWirePage=modulesPage

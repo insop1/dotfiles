@@ -10,6 +10,6 @@ choice=$({ printf "%b\n" "${options[@]}"; ls -I old "$dir" | sort; } | "${fuzzel
 [[ -z "$choice" ]] && exit 0
 
 case "$choice" in
-    "${options[0]}") "$TERMINAL" -D "$dir" -- yazi ;;
+    "${options[0]}") dolphin "$dir" ;;
     *) "$TERMINAL" -D "$dir/$choice" -- "$EDITOR" . ;;
 esac

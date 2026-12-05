@@ -24,6 +24,8 @@ local taskBar = settings.taskBar
 local wallpaper = settings.wallpaper
 local notifier = settings.notifier
 local layout = settings.layout
+local polkit = settings.polkit
+local shell = settings.shell
 
 -------------------
 ---- AUTOSTART ----
@@ -36,10 +38,11 @@ local layout = settings.layout
 --
 hl.on("hyprland.start", function ()
   hl.exec_cmd("uwsm finalize HYPRLAND_INSTANCE_SIGNATURE")
-  hl.exec_cmd(taskBar)
-  hl.exec_cmd(wallpaper)
-  hl.exec_cmd(notifier)
-  hl.exec_cmd("systemctl --user start hyprpolkitagent")
+  for _, cmd in ipairs({ shell, taskBar, wallpaper, notifier, polkit }) do
+    if cmd ~= "" then
+      hl.exec_cmd(cmd)
+    end
+  end
   hl.exec_cmd("easyeffects --gapplication-service")
   hl.exec_cmd("wl-paste --type text --watch cliphist -max-items 100 store")
   hl.exec_cmd("wl-paste --type image --watch cliphist -max-items 100 store")
@@ -86,8 +89,11 @@ hl.config({
     border_size = 2,
 
     col = {
-      active_border   = { colors = {"rgba(d4be98ff)"} },
-      inactive_border = "rgba(45403dff)",
+      -- active_border   = { colors = {"rgba(928374ff)"} },
+      -- inactive_border = "rgba(45403dff)",
+
+      active_border   = { colors = {"rgba(68697aff)"} },
+      inactive_border = "rgba(363646ff)",
     },
 
     -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -227,3 +233,4 @@ local layouts = {
 local current_layout = hl.get_config("general.layout")
 local l = layouts[current_layout] or layouts.dwindle
 require("layouts." .. l)
+

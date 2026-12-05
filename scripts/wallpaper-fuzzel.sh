@@ -1,6 +1,6 @@
 #!/bin/bash
 
-dir="$HOME/Wallpapers"
+dir="$HOME/Pictures/wallpapers"
 
 shopt -s nullglob
 files=("${dir}"/*)

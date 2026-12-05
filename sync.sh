@@ -1,5 +1,6 @@
 #!/bin/bash
-mkdir -p ~/dotfiles/.config/ ~/dotfiles/scripts/ ~/dotfiles/.local/share/color-schemes/
+set -euo pipefail
+mkdir -p ~/dotfiles/.config/ ~/dotfiles/.local/share/color-schemes/
 
 rsync -av --delete \
     ~/.config/{pipewire,easyeffects,fuzzel,hypr,kitty,mako,nvim,waybar,yazi,uwsm,niri,foot} \
