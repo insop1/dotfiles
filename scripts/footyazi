@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# Purpose is to give footclient time to render before opening yazi
+# Without it, yazi sixel previews fails to clear previous image
+exec footclient sh -c 'sleep 0.01; exec yazi "$@"' yazi "$@"

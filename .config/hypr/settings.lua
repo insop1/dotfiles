@@ -1,7 +1,7 @@
 local settings = {
   -- Applications
   terminal = "footclient",
-  fileManager1 = "footclient -e yazi",
+  fileManager1 = "footyazi",
   fileManager2 = "dolphin",
   launcher = "fuzzel",
 
