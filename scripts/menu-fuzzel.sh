@@ -23,8 +23,19 @@ case "$desktop" in
     *) logout=(notify-send "Logout error" "No logout specified for this desktop")
 esac
 
+lock_screen() { 
+    noctalia msg status >/dev/null 2>&1 && {
+        sleep 0.1
+        noctalia msg session lock
+        return
+    }
+
+    hyprlock; 
+}
+
+
 case "$choice" in
-    Lock) hyprlock ;;
+    Lock) lock_screen ;;
     Logout) "${logout[@]}" ;;
     Reboot) "${reboot[@]}" ;;
     Power) "${poweroff[@]}" ;;

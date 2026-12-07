@@ -32,3 +32,8 @@ hash = "87472b05a8c420100f6a2b9cde1e7746"
 use = "matt-dong-123/gruvbox-material"
 rev = "e0fd2d8"
 hash = "8f46ca96c0bbe1bdfb4fa201dd5eed4b"
+
+[[flavor.deps]]
+use = "dangooddd/kanagawa"
+rev = "cd5d437"
+hash = "aef55ec001a4bed3321a1d944cc85dcc"

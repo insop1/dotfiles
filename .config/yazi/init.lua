@@ -2,7 +2,7 @@
 
 require("full-border"):setup {
 	-- Available values: ui.Border.PLAIN, ui.Border.ROUNDED
-	set = ui.Border.ROUNDED,
+  set = "rounded",
 }
 
 require("git"):setup {

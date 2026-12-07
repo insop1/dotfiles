@@ -92,7 +92,7 @@ hl.config({
       -- active_border   = { colors = {"rgba(928374ff)"} },
       -- inactive_border = "rgba(45403dff)",
 
-      active_border   = { colors = {"rgba(68697aff)"} },
+      active_border   = { colors = {"rgba(9293a1ff)"} },
       inactive_border = "rgba(363646ff)",
     },
 

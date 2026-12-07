@@ -4,6 +4,13 @@ hl.monitor({
   scale = 1.333333,
 })
 
+hl.monitor({
+    output = "SUNSHINE-1",
+    mode = "2560x1440@60",
+    position = "auto-right",
+    scale = 1.333333,
+})
+
 hl.config({
   render = {
     cm_auto_hdr = false,

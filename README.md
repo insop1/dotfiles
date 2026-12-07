@@ -14,8 +14,9 @@ Plugins and themes I use for Yazi.
 ya pkg add yazi-rs/plugins:git
 ya pkg add yazi-rs/plugins:full-border
 ya pkg add yazi-rs/plugins:mount
+ya pkg add yazi-rs/plugins:chmod
 ya pkg add matt-dong-123/gruvbox-material
 ya pkg add ndtoan96/ouch
 ya pkg add uhs-robert/recycle-bin
-ya pkg add yazi-rs/plugins:chmod
+ya pkg add dangooddd/kanagawa
 ```

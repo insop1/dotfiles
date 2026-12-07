@@ -6,4 +6,10 @@ updated_sign = "U"
 clean_sign = "✔"
 
 [flavor]
-dark = "gruvbox-material"
+dark = "kanagawa"
+
+[icon]
+append_dirs = [
+    { name = "Projects", text = "", fg = "cyan" },
+    { name = "dotfiles", text = "", fg = "cyan" },
+]

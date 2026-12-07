@@ -3,45 +3,55 @@ show_hidden = true
 
 [opener]
 neovim = [
-  { run = 'nvim %s', block = true, desc = "Neovim" },
+    { run = 'nvim %s', block = true, desc = "Neovim" },
 ]
-vscode = [
-  { run = 'code %s', orphan = true, desc = "VSCode" },
+zed = [
+    { run = 'zeditor %s', orphan = true, desc = "Zed" },
 ]
 reveal = [
-  { run = 'thunar "$(dirname %s)"', orphan = true, desc = "Reveal in Thunar" },
+    { run = 'dolphin --select %s', orphan = true, desc = "Reveal in Dolphin" },
 ]
 mpv = [
-{ run = 'mpv %s', orphan = true, desc = "Watch with MPV" },
+    { run = 'mpv %s', orphan = true, desc = "Watch with MPV" },
 ]
 mpv_audio = [
-{ run = 'mpv --keep-open=no %s', orphan = true, desc = "Listen with MPV" },
+    { run = 'mpv --keep-open=no %s', orphan = true, desc = "Listen with MPV" },
 ]
 run_script = [
-  { run = '%s', block = true, desc = "Run script" }
+    { run = '%s', block = true, desc = "Run script" }
 ]
 execute = [
-  { run = '%s', orphan = true, desc = "Execute" }
+    { run = '%s', orphan = true, desc = "Execute" }
 ]
 umu = [
-  { run = 'footclient umu-run %s', orphan = true, desc = "umu-run" }
+    { run = 'footclient umu-run %s', orphan = true, desc = "umu-run" }
+]
+wine = [
+    { run = 'wine %s', orphan = true, desc = "wine" }
 ]
 extract_with_ouch = [
-  { run = 'ouch decompress %s', block = false, desc = "Extract here (ouch)" }
+    { run = 'ouch decompress %s', block = false, desc = "Extract here (ouch)" }
 ]
 losslesscut = [
     { run = 'losslesscut %s', orphan = true, desc = "Open with losslesscut" }
 ]
+haruna = [
+    { run = 'haruna %s', orphan = true, desc = "Watch with Haruna" }
+]
+gwenview = [
+    { run = 'gwenview %s', orphan = true, desc = "View in Gwenview" }
+]
 
 [open]
 prepend_rules = [
-  { url = "*.sh", use = [ "neovim", "vscode", "run_script"] },
-  { url = "*.exe", use = [ "umu" ] },
-  { mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}", use = [ "extract_with_ouch", "reveal" ] },
-  { mime = "application/{executable,pie-executable}", use = [ "execute", "reveal" ]},
-  { mime = "text/*", use = [ "neovim", "vscode" ] },
-  { mime = "video/*", use = [ "mpv", "losslesscut" ] },
-  { mime = "audio/*", use = "mpv_audio" },
+    { url = "*.sh", use = [ "neovim", "zed", "run_script"] },
+    { url = "*.exe", use = [ "umu" ] },
+    { mime = "application/{*zip,tar,bzip2,7z*,rar,xz,zstd,java-archive}", use = [ "extract_with_ouch", "reveal" ] },
+    { mime = "application/{executable,pie-executable}", use = [ "execute", "reveal" ]},
+    { mime = "text/*", use = [ "neovim", "zed" ] },
+    { mime = "video/*", use = [ "haruna", "mpv", "losslesscut" ] },
+    { mime = "image/*", use = [ "gwenview" ] },
+    { mime = "audio/*", use = "mpv_audio" },
 ]
 
 [[plugin.prepend_fetchers]]
