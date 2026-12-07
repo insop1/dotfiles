@@ -1,0 +1,35 @@
+#!/bin/bash
+
+theme="$1"
+[[ -z "$theme" ]] && { 
+    echo "usage: ${0##*/} <theme|-n>"
+    exit 1 
+}
+
+config="$HOME/.config/"
+
+foot_dir="$config/foot/themes"
+fuzzel_dir="$config/fuzzel/themes"
+hypr_dir="$config/hypr/themes"
+kitty_dir="$config/kitty/themes"
+yazi_dir="$config/yazi/flavors"
+
+apply_theme() {
+    local name="$1"
+    local src="$2"
+    local link="$3"
+
+    if [[ ! -e "$src" ]]; then
+        echo "Skipping $name, $src not found"
+        return 1
+    fi
+
+    ln -sfn "$src" "$link"
+    echo "Applied $theme to $name"
+}
+
+apply_theme "foot" "$foot_dir/$theme.ini" "$foot_dir/current.ini"
+apply_theme "fuzzel" "$fuzzel_dir/$theme.ini" "$fuzzel_dir/current.ini"
+apply_theme "hyprland" "$hypr_dir/$theme.lua" "$hypr_dir/current.lua"
+apply_theme "kitty" "$kitty_dir/$theme.conf" "$kitty_dir/current.conf"
+apply_theme "yazi" "$yazi_dir/$theme.yazi" "$yazi_dir/current.yazi"

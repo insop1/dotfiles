@@ -14,6 +14,7 @@ require("windows")
 require("monitors")
 require("global_keybinds")
 local settings = require("settings")
+local colors = require("themes.current")
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -89,11 +90,8 @@ hl.config({
     border_size = 2,
 
     col = {
-      -- active_border   = { colors = {"rgba(928374ff)"} },
-      -- inactive_border = "rgba(45403dff)",
-
-      active_border   = { colors = {"rgba(9293a1ff)"} },
-      inactive_border = "rgba(363646ff)",
+      active_border = colors.active_border,
+      inactive_border = colors.inactive_border,
     },
 
     -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -233,4 +231,3 @@ local layouts = {
 local current_layout = hl.get_config("general.layout")
 local l = layouts[current_layout] or layouts.dwindle
 require("layouts." .. l)
-

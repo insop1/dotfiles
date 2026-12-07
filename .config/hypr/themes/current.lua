@@ -1,0 +1,1 @@
+/home/arshiro/.config//hypr/themes/kanagawa.lua

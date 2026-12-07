@@ -6,10 +6,14 @@ updated_sign = "U"
 clean_sign = "✔"
 
 [flavor]
-dark = "kanagawa"
+dark = "current"
 
 [icon]
 append_dirs = [
     { name = "Projects", text = "", fg = "cyan" },
     { name = "dotfiles", text = "", fg = "cyan" },
 ]
+
+[tabs]
+sep_inner = { open = "\ue0b6", close = "\ue0b4" }
+sep_outer = { open = "\ue0b6", close = "\ue0b4" }

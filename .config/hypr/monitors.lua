@@ -6,9 +6,9 @@ hl.monitor({
 
 hl.monitor({
     output = "SUNSHINE-1",
-    mode = "2560x1440@60",
+    mode = "1920x1080@60",
     position = "auto-right",
-    scale = 1.333333,
+    scale = 1.0,
 })
 
 hl.config({
