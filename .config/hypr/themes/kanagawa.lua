@@ -1,4 +1,4 @@
 return {
-  active_border = { colors = {"rgba(9293a1ff)"} },
-  inactive_border = "rgba(363646ff)",
+  active_border = { colors = {"rgba(9797afff)"} },
+  inactive_border = "rgba(54546dff)",
 }

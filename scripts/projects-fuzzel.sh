@@ -13,5 +13,3 @@ case "$choice" in
     "${options[0]}") $TERMINAL yazi "$dir" ;;
     *) $TERMINAL -D "$dir/$choice" -- "$EDITOR" . ;;
 esac
-
-notify-send "$TERMINAL" "Using this"
