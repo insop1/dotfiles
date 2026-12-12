@@ -2,7 +2,7 @@
 
 theme="$1"
 [[ -z "$theme" ]] && { 
-    echo "usage: ${0##*/} <theme|-n>"
+    echo "usage: ${0##*/} <theme>"
     exit 1 
 }
 
