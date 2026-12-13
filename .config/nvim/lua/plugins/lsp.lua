@@ -1,7 +1,8 @@
 vim.pack.add({
-  { src = "https://github.com/neovim/nvim-lspconfig" },
-  { src = "https://github.com/seblyng/roslyn.nvim"},
-  { src = "https://github.com/mason-org/mason.nvim" },
+  "https://github.com/neovim/nvim-lspconfig",
+  "https://github.com/seblyng/roslyn.nvim",
+  "https://github.com/mason-org/mason.nvim",
+  "https://github.com/folke/lazydev.nvim",
 })
 
 -- Keep this at the top before roslyn
@@ -40,8 +41,14 @@ vim.lsp.config("lua_ls", {
   settings = {
     Lua = {
       runtime = { version = "LuaJIT" },
-      workspace = { library = { vim.env.VIMRUNTIME } },
     },
+  },
+})
+require("lazydev").setup({
+  library = {
+    -- See the configuration section for more details
+    -- Load luvit types when the `vim.uv` word is found
+    { path = "${3rd}/luv/library", words = { "vim%.uv" } },
   },
 })
 
@@ -62,7 +69,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(ev)
     local fzf = require("fzf-lua")
     local map = function(lhs, rhs)
-      vim.keymap.set("n", lhs, rhs, { buffer = ev.buf })
+      vim.keymap.set("n", lhs, rhs, { buf = ev.buf })
     end
     map("gd", fzf.lsp_definitions)
     map("gD", fzf.lsp_declarations)
