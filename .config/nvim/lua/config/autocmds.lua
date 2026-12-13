@@ -1,12 +1,4 @@
--- Autocmds are automatically loaded on the VeryLazy event
--- Default autocmds that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/autocmds.lua
---
--- Add any additional autocmds here
--- with `vim.api.nvim_create_autocmd`
---
--- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
--- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
-
+-- Stops auto continuing comments on new lines
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "*",
   callback = function()
@@ -14,6 +6,7 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- Set these filetypes to 2 space format
 vim.api.nvim_create_autocmd("FileType", {
   pattern = {
     "typescript",
@@ -33,7 +26,14 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Sets terminal background
+-- Highlight when yank
+vim.api.nvim_create_autocmd("TextYankPost", {
+    callback = function()
+        vim.hl.hl_op({ timeout = 150 })
+    end,
+})
+
+-- Sets terminal background to theme on enter
 vim.api.nvim_create_autocmd({ "UIEnter", "ColorScheme" }, {
   callback = function()
     local normal = vim.api.nvim_get_hl(0, { name = "Normal" })
@@ -42,6 +42,7 @@ vim.api.nvim_create_autocmd({ "UIEnter", "ColorScheme" }, {
   end,
 })
 
+-- Sets terminal background to normal on leave
 vim.api.nvim_create_autocmd("UILeave", {
   callback = function() io.write("\027]111\027\\") end,
 })
