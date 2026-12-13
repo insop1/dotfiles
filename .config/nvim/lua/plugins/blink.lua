@@ -7,4 +7,7 @@ require("blink.cmp").setup({
     preset = "default",
     ["<Tab>"] = { "select_and_accept", "fallback" },
   },
+  cmdline = {
+    completion = { menu = { auto_show = true } },
+  },
 })
