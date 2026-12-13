@@ -21,6 +21,7 @@ vim.api.nvim_create_user_command("PackClean", function()
  
   if #unused == 0 then
     vim.notify("nothing to clean")
+    return
   end
 
   vim.pack.del(unused)

@@ -6,8 +6,8 @@ vim.keymap.set("n", "<leader>T", function()
 end, { desc = "Open external terminal" })
 
 -- Removing yank from these
-vim.keymap.set({ "n", "v" }, "c", '"_c')
-vim.keymap.set({ "n", "v" }, "C", '"_C')
+vim.keymap.set({ "n", "x" }, "c", '"_c')
+vim.keymap.set({ "n", "x" }, "C", '"_C')
 vim.keymap.set("n", "x", '"_x')
 vim.keymap.set("n", "X", '"_X')
 
